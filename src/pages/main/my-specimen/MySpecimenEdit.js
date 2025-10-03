@@ -9,12 +9,15 @@ import MySpecimenEventForm from "component/main/my-specimen/event"
 import EventAddModal from "component/main/my-specimen/event/EventAddModal"
 import { MySpecimenContext } from "context/main/my-specimen"
 import { FileOutlined } from "@ant-design/icons"
+import PrintlabelModal from "component/main/my-specimen/PrintLabelModal"
+import MySpecimenDataForm from "component/main/my-specimen/data/MySpecimenDataForm"
 
 const MySpecimenList = () => {
     const [activeTab, setActiveTab] = useState("general-info")
     const [showModal, setShowModal] = useState(false)
+    const [showModalLabel, setShowModalLabel] = useState(false)
 
-    const { fetchDataMapping, handleActionSubmit } =
+    const { fetchDataMapping, handleActionSubmit, exportPdf } =
         useContext(MySpecimenContext)
     const { sp_code } = useParams()
 
@@ -27,11 +30,12 @@ const MySpecimenList = () => {
     }
 
     const handleAddEvent = () => {
-        console.log(form_event.getFieldsValue())
+        // console.log(form_event.getFieldsValue())
     }
 
     const label = {
         labelGeneralInfo: useTranslation("GeneralInfo", "General Info"),
+        labelData: useTranslation("Data", "Data"),
         labelEvent: useTranslation("Event", "Event"),
     }
     const menuKeys = [
@@ -45,6 +49,15 @@ const MySpecimenList = () => {
                         : {})}
                 >
                     <MySpecimenGeneralInfoForm />
+                </div>
+            ),
+        },
+        {
+            label: label.labelData,
+            key: "data",
+            content: (
+                <div {...(activeTab !== "data" ? { className: "d-none" } : {})}>
+                    <MySpecimenDataForm />
                 </div>
             ),
         },
@@ -85,7 +98,6 @@ const MySpecimenList = () => {
         if (activeTab !== key) {
             setActiveTab(key)
         }
-        console.log(activeTab)
     }
 
     useEffect(() => {
@@ -97,7 +109,11 @@ const MySpecimenList = () => {
             <HeaderFilter
                 backUrl="/ofs/my-specimen"
                 additionalButton={
-                    <Button type="primary" icon={<FileOutlined />}>
+                    <Button
+                        type="primary"
+                        icon={<FileOutlined />}
+                        onClick={() => setShowModalLabel(true)}
+                    >
                         Label
                     </Button>
                 }
@@ -128,6 +144,12 @@ const MySpecimenList = () => {
                         {/* {menuContent[activeTab]} */}
                     </Col>
                 </Row>
+
+                <PrintlabelModal
+                    showModalLabel={showModalLabel}
+                    setShowModalLabel={setShowModalLabel}
+                    myspec_code={sp_code}
+                />
             </Layout.Content>
         </FormLayout>
     )

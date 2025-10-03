@@ -8,7 +8,6 @@ import { SettingContext } from "context/setting"
 import { paramsEncrypt } from "lib/helper/paramCrypto"
 
 const SettingListingTable = ({ tabKey, datasource }) => {
-    console.log(datasource)
     const { activeTab } = useContext(SettingContext)
     const [listingData, setListingData] = useState([])
     const searchInput = useRef(null)
@@ -117,26 +116,6 @@ const SettingListingTable = ({ tabKey, datasource }) => {
                                 >
                                     Reset
                                 </Button>
-                                {/* <Button
-                                    type="link"
-                                    size="small"
-                                    onClick={() => {
-                                        confirm({
-                                            closeDropdown: false,
-                                        })
-                                    }}
-                                >
-                                    Filter
-                                </Button>
-                                <Button
-                                    type="link"
-                                    size="small"
-                                    onClick={() => {
-                                        close()
-                                    }}
-                                >
-                                    close
-                                </Button> */}
                             </Space>
                         </div>
                     ),

@@ -31,13 +31,15 @@ const SignIn = ({ setShowSignIn }) => {
                     name="confirm_pwd"
                     inputPassword={true}
                 />
-                <Button
-                    type="primary"
-                    style={{ width: "100%", marginTop: 16 }}
-                    onClick={() => handleSubmit()}
-                >
-                    Create Account
-                </Button>
+                <Form.Item label={null}>
+                    <Button
+                        type="primary"
+                        style={{ width: "100%", marginTop: 12 }}
+                        htmlType="submit"
+                    >
+                        Create Account
+                    </Button>
+                </Form.Item>
             </Form>
             <Space
                 align="center"
@@ -48,7 +50,7 @@ const SignIn = ({ setShowSignIn }) => {
                 }}
             >
                 <Typography.Text style={{ color: "var(--grey)" }}>
-                    Already has an account?
+                    Already has an account?{" "}
                     <Typography.Link onClick={() => setShowSignIn(false)}>
                         Log In
                     </Typography.Link>

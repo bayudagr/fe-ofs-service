@@ -25,8 +25,8 @@ const Slt = ({
             ? "-- Select One --"
             : "Not Specify"
     const options = optionList?.map((val, i) => (
-        <Option value={val?.VALUE} key={i}>
-            {val?.LABEL}
+        <Option value={val?.VALUE || val?.value} key={i}>
+            {val?.LABEL || val?.label}
         </Option>
     ))
 
@@ -39,7 +39,21 @@ const Slt = ({
             rules={modifyRequiredRules}
             style={styleLabel}
         >
-            <Select {...rest} style={styleInput} placeholder={placeholder}>
+            <Select
+                {...rest}
+                style={styleInput}
+                placeholder={placeholder}
+                showSearch
+                optionFilterProp="children"
+                filterOption={(input, option) =>
+                    option.props.children
+                        .toLowerCase()
+                        .indexOf(input.toLowerCase()) >= 0 ||
+                    option.props.value
+                        .toLowerCase()
+                        .indexOf(input.toLowerCase()) >= 0
+                }
+            >
                 {options}
             </Select>
         </Form.Item>

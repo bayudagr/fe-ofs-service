@@ -13,20 +13,22 @@ export const MySpecimenContextProvider = ({ children }) => {
     const history = useHistory()
     const { PATH_TO_MYSPECIMEN } = ApplicationPath
     const initialStateFilter = {
-        STATUS: "Active",
-        TYPE: undefined,
-        SPECIES: undefined,
+        STATUS: 0,
+        SPECIMEN: undefined,
+        NAME: undefined,
     }
     const [form_filter] = Form.useForm()
     const [form_general_info] = Form.useForm()
     const [form_event] = Form.useForm()
     const [form_filter_event] = Form.useForm()
+    const [form_data] = Form.useForm()
 
     const [stateFilter, setStateFilter] = useState(initialStateFilter)
     const [listSpecimen, setListSpecimen] = useState([])
     const [initialState, setInitialState] = useState({
         IS_DECEASED: false,
     })
+    const [isReFetch, setIsReFetch] = useState(false)
 
     //form data state
     const [dataGeneralInfo, setDataGeneralInfo] = useState([])
@@ -93,10 +95,12 @@ export const MySpecimenContextProvider = ({ children }) => {
         // alert("test submit")
 
         const formDataGeneralInfo = form_general_info.getFieldsValue()
+        const formDataData = form_data.getFieldsValue()
         const formDataEvent = form_event.getFieldsValue()
 
         const formData = {
             GENERAL_INFO: formDataGeneralInfo,
+            DATA: formDataData,
             EVENT: formDataEvent?.EVENT || [],
         }
 
@@ -218,17 +222,21 @@ export const MySpecimenContextProvider = ({ children }) => {
         form_general_info,
         form_event,
         form_filter_event,
+        form_data,
     }
 
     const all_state = {
         listSpecimen,
         stateFilter,
+        setStateFilter,
         initialState,
         dataEvent,
         setDataEvent,
         showEditEvent,
         setShowEditEvent,
         eventType,
+        isReFetch,
+        setIsReFetch,
     }
 
     const all_handler = {

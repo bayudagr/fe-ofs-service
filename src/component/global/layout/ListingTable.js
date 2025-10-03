@@ -37,8 +37,10 @@ const ListingTable = ({ dataSource = [], columns = [], style = {} }) => {
                     dataSource={list}
                     columns={columns}
                     pagination={false}
-                    scroll={{ x: "max-content", y: "calc(100% - 72px)" }}
                     className="ofs-listing-table"
+                    {...(list?.length > 0 && {
+                        scroll: { x: "max-content", y: "calc(100% - 72px)" },
+                    })}
                 />
             </div>
             <Pagination

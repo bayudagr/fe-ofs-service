@@ -27,7 +27,9 @@ const Index = () => {
         fetchListing()
     }, [])
 
-    return <SettingListingTable tabKey="specimen" datasource={listing} />
+    return (
+        <SettingListingTable tabKey="document-numbering" datasource={listing} />
+    )
 }
 
 export default Index

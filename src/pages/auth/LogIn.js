@@ -5,6 +5,7 @@ import Control from "lib/component/form/control"
 import ApplicationPath from "component/global/constant/ApplicationPath"
 import { useState } from "react"
 import { useCookies } from "lib/hook/useCookies"
+import axios from "axios"
 
 const Login = ({ setShowSignIn }) => {
     const [error, setError] = useState({ isError: false, errorMsg: "" })
@@ -13,11 +14,34 @@ const Login = ({ setShowSignIn }) => {
     const { BASE_PATH } = ApplicationPath
     const { createCookies } = useCookies()
 
-    const temp_password =
-        "42e5a55bf8384c2ea3fa700a2bff5a7ca1a18c9d497f0a672b5b3a7a8d90ed04"
-    const temp_uname = "bayu.anggara"
+    const fetchUser = async (u, ph) => {
+        try {
+            const response = await axios.post(
+                `${process.env.REACT_APP_ENDPOINT_GO}v1/auth/login`,
+                { u, ph }
+            )
+            if (response.status !== 200) {
+                throw new Error(`HTTP error: Status ${response.status}`)
+            }
+            const result = response.data.DATA || []
 
-    const fetchUser = async () => {}
+            if (result?.authorized) {
+                createCookies({
+                    isLoggedIn: true,
+                    user: {
+                        username: result?.username,
+                        nickname: result?.nickname || result?.username,
+                    },
+                })
+                history.push(BASE_PATH)
+            } else {
+                handleError("401")
+            }
+        } catch (err) {
+            console.log(err)
+            handleError("401")
+        }
+    }
 
     const handleSubmit = () => {
         const formData = { ...form_auth.getFieldsValue() }
@@ -34,18 +58,7 @@ const Login = ({ setShowSignIn }) => {
             CryptoJS.enc.Hex
         )
 
-        if (hash === temp_password && user_name === temp_uname) {
-            createCookies({
-                isLoggedIn: true,
-                user: {
-                    username: user_name,
-                    nickname: undefined || user_name,
-                },
-            })
-            history.push(BASE_PATH)
-        } else {
-            handleError("401")
-        }
+        fetchUser(user_name, hash)
     }
 
     const handleError = (type) => {

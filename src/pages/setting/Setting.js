@@ -7,29 +7,31 @@ import { SettingContext } from "context/setting"
 import ApplicationPath from "component/global/constant/ApplicationPath"
 import Loading from "lib/component/global/Loading"
 import SettingWrapper from "../../component/setting/SettingWrapper"
+import MenuList from "./MenuList"
 import SystemMenuList from "./SystemMenuList"
 
 const Setting = () => {
     const { activeTab, setActiveTab } = useContext(SettingContext)
     const { PATH_TO_SETTING } = ApplicationPath
     const history = useHistory()
+    const { menuKeys } = MenuList()
     const { systemMenuList, systemMenuKey } = SystemMenuList(setActiveTab)
 
-    const label = {
-        labelSpecimen: useTranslation("Specimen", "Specimen"),
-        labelEventType: useTranslation("EventType", "Event Type"),
-    }
+    // const label = {
+    //     labelSpecimen: useTranslation("Specimen", "Specimen"),
+    //     labelEventType: useTranslation("EventType", "Event Type"),
+    // }
 
-    const menuKeys = [
-        {
-            label: label.labelSpecimen,
-            key: "specimen",
-        },
-        {
-            label: label.labelEventType,
-            key: "event-type",
-        },
-    ]
+    // const menuKeys = [
+    //     {
+    //         label: label.labelSpecimen,
+    //         key: "specimen",
+    //     },
+    //     {
+    //         label: label.labelEventType,
+    //         key: "event-type",
+    //     },
+    // ]
 
     const menuList = menuKeys.map(({ key, label }) => {
         return {

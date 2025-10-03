@@ -12,12 +12,21 @@ const domainApp = dotenv.REACT_APP_BASE_URL || "http://localhost:9000/"
 
 const { resolve } = path
 
+const currentDate = new Date()
+const year = currentDate.getFullYear()
+const month = String(currentDate.getMonth() + 1).padStart(2, "0")
+const day = String(currentDate.getDate()).padStart(2, "0")
+const hours = String(currentDate.getHours() + 7).padStart(2, "0")
+const minutes = String(currentDate.getMinutes()).padStart(2, "0")
+
+const formattedDate = `${year}${month}${day}${hours}${minutes}`
+
 module.exports = {
     mode: "development",
     entry: resolve(__dirname, "../src/index.js"),
     output: {
-        // filename: "index.bundle.js",
-        // path: resolve(__dirname, "../dist"),
+        filename: `cst_[name].js?v=${formattedDate}`,
+        path: path.resolve(__dirname, "./../build"),
         publicPath: domainApp,
     },
     devServer: {
