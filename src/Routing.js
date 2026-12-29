@@ -20,27 +20,27 @@ const Routing = () => {
     return (
         <Switch>
             <Route exact path={AUTH_PATH} component={Auth} />
-            {cookies?.isLoggedIn && (
-                <Route
-                    path={BASE_PATH}
-                    component={() => (
-                        <AppContainer>
-                            <Suspense fallback={<Loading />}>
-                                <Switch>
-                                    {appRouteList?.map((route) => (
-                                        <AppRoute
-                                            // exact
-                                            key={route?.path}
-                                            {...route}
-                                        />
-                                    ))}
-                                    <Route component={Error404} />
-                                </Switch>
-                            </Suspense>
-                        </AppContainer>
-                    )}
-                />
-            )}
+            {/* {cookies?.isLoggedIn && ( */}
+            <Route
+                path={BASE_PATH}
+                component={() => (
+                    <AppContainer>
+                        <Suspense fallback={<Loading />}>
+                            <Switch>
+                                {appRouteList?.map((route) => (
+                                    <AppRoute
+                                        // exact
+                                        key={route?.path}
+                                        {...route}
+                                    />
+                                ))}
+                                <Route component={Error404} />
+                            </Switch>
+                        </Suspense>
+                    </AppContainer>
+                )}
+            />
+            {/* )} */}
             <Route component={DefaultRouteHandler} />
         </Switch>
     )

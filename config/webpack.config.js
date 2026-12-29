@@ -8,7 +8,7 @@ const webpack = require("webpack")
 const HtmlWebpackPlugin = require("html-webpack-plugin")
 const CircularDependencyPlugin = require("circular-dependency-plugin")
 
-const domainApp = dotenv.REACT_APP_BASE_URL || "http://localhost:9000/"
+const domainApp = dotenv.REACT_APP_BASE_URL || "http://localhost:5000/"
 
 const { resolve } = path
 
@@ -30,7 +30,7 @@ module.exports = {
         publicPath: domainApp,
     },
     devServer: {
-        port: 9000,
+        port: 5000,
         historyApiFallback: {
             disableDotRule: true,
         },
